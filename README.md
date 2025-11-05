@@ -61,7 +61,7 @@ Note on versions:
 - Odoo (via Nginx)
   - URL: http://localhost/
   - If remote: replace `localhost` with your server IP or domain.
-  - Odoo master password (database management): defined in `odoo.conf` as `admin_passwd` (default here: `admin`).
+  - Odoo master password (database management): defined in `odoo.conf` as `admin_passwd` (default here: `Password@123`).
 
 - Portainer (Docker UI)
   - URL: http://localhost:9000
@@ -125,6 +125,14 @@ Key options (pre-filled):
   - `limit_memory_soft`, `limit_memory_hard`
   - `limit_request`, `limit_time_cpu`, `limit_time_real`
 - `proxy_mode = True` (required when using Nginx)
+
+Defaults in this repo:
+- `admin_passwd = Password@123`
+- `xmlrpc_port = 8069`, `xmlrpc_interface = 0.0.0.0`
+- `workers = 5`, `longpolling_port = 8072`
+- `limit_memory_soft = 671088640`, `limit_memory_hard = 805306368`
+- `db_maxconn = 64`
+- `limit_request_filesize = 134217728` (128 MB)
 
 Edit and save `odoo.conf`, then:
 ```bash
