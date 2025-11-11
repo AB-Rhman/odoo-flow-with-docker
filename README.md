@@ -30,6 +30,11 @@ Optional UIs:
  - Portainer:   http://localhost:9000
  - pgAdmin:     http://localhost:5050
  - Odoo (via Nginx): http://localhost/
+
+Logging:
+ - Log collector service runs continuously and writes to `logs/YYYY-MM-DD/` (per-day folders).
+ - Per-service files: `db.log`, `odoo.log`, `nginx.log`, plus a combined `all.log`.
+ - See `logs/README.md` for usage, retention, and customization.
 ```
 
 ## Prerequisites
@@ -188,6 +193,34 @@ docker compose pull odoo
 docker compose up -d odoo
 ```
 - Then update modules from Odoo Apps.
+
+## Logs and troubleshooting
+
+### Where logs are stored
+
+- Path on host: `./logs/YYYY-MM-DD/`
+- Files per day:
+  - `db.log` (Postgres), `odoo.log` (Odoo), `nginx.log` (Nginx)
+  - `all.log` (combined), `collector.log` (collector status)
+
+The `log-collector` service mounts the Docker socket read-only and runs `collect_logs.sh` every 5 minutes to append logs since midnight, dedupe lines, and maintain these files.
+
+### Common log tasks
+
+- Tail recent Odoo errors:
+  ```bash
+  grep -i error logs/$(date +%Y-%m-%d)/odoo.log | tail -50
+  ```
+- Check collector status:
+  ```bash
+  tail -50 logs/$(date +%Y-%m-%d)/collector.log
+  ```
+- Clean logs older than 30 days:
+  ```bash
+  find logs -maxdepth 1 -type d -name '20*' -mtime +30 -exec rm -rf {} +
+  ```
+
+See `logs/README.md` for more examples and how to add more services.
 
 ## Project structure
 

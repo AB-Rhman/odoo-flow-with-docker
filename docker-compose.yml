@@ -83,6 +83,19 @@ services:
       - portainer-data:/data
     restart: always
 
+  log-collector:
+    image: docker:24-cli
+    depends_on:
+      - db
+      - odoo
+      - nginx
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+      - ./logs:/logs
+      - ./collect_logs.sh:/usr/local/bin/collect_logs.sh:ro
+    restart: always
+    command: ["sh", "/usr/local/bin/collect_logs.sh"]
+
 volumes:
   odoo-db-data:
   odoo-web-data:
